@@ -1,0 +1,24 @@
+{
+  "id": "is_valid_ipv4",
+  "prompt": "Write a Python function is_valid_ipv4(address: str) -> bool that returns True only for a dotted-quad IPv4 address: exactly four decimal octets from 0 to 255, ASCII digits only, no leading zeros (except a single 0), no signs and no surrounding whitespace.",
+  "entrypoint": "is_valid_ipv4",
+  "timeout_s": 5,
+  "tests": [
+    {"args": ["192.168.0.1"], "expected": true, "note": "typical private address"},
+    {"args": ["0.0.0.0"], "expected": true, "note": "all zeros"},
+    {"args": ["255.255.255.255"], "expected": true, "note": "maximum value"},
+    {"args": ["256.1.1.1"], "expected": false, "note": "octet above 255"},
+    {"args": ["1.2.3"], "expected": false, "note": "too few octets"},
+    {"args": ["1.2.3.4.5"], "expected": false, "note": "too many octets"},
+    {"args": ["01.2.3.4"], "expected": false, "note": "leading zero"},
+    {"args": ["a.b.c.d"], "expected": false, "note": "non-numeric octets"},
+    {"args": [""], "expected": false, "note": "empty string"},
+    {"args": [" 1.2.3.4"], "expected": false, "note": "leading whitespace"},
+    {"args": ["1.2.3.4 "], "expected": false, "note": "trailing whitespace"},
+    {"args": ["1..2.3"], "expected": false, "note": "empty octet"},
+    {"args": ["-1.2.3.4"], "expected": false, "note": "negative number"},
+    {"args": ["+1.2.3.4"], "expected": false, "note": "plus sign"},
+    {"args": ["0x1.2.3.4"], "expected": false, "note": "hexadecimal octet"},
+    {"args": ["١.٢.٣.٤"], "expected": false, "note": "non-ASCII (Arabic-Indic) digits"}
+  ]
+}
